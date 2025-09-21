@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - TaxEasy ZA 2025</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/logo.png" alt="TaxEasy_ZA Logo" style="height: 60px; margin-right: 15px; vertical-align: middle;">
+                    <div style="display: inline-block; vertical-align: middle;">
+                        <h1>TaxEasy ZA 2025</h1>
+                        <p>Simplifying tax, one click at a time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="success-section" style="text-align: center; padding: 3rem 0;">
+                <div class="success-icon" style="font-size: 4rem; color: #28a745; margin-bottom: 1rem;">✅</div>
+                <h2 style="color: #28a745; margin-bottom: 1rem;">Payment Successful!</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Thank you for your purchase. Your professional tax report is being generated.</p>
+                
+                <div class="payment-details" id="paymentDetails" style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <!-- Payment details will be populated by JavaScript -->
+                </div>
+
+                <div class="action-buttons" style="margin: 2rem 0;">
+                    <button id="downloadPdfBtn" class="btn btn-primary" style="margin: 0.5rem; padding: 1rem 2rem; font-size: 1.1rem;">
+                        📄 Download Your Tax Report (PDF)
+                    </button>
+                    <a href="index.html" class="btn btn-secondary" style="margin: 0.5rem; padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
+                        🏠 Return to Calculator
+                    </a>
+                </div>
+
+                <div class="next-steps" style="background: #e3f2fd; padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: left;">
+                    <h3 style="color: #1976d2; margin-bottom: 1rem;">📋 Next Steps</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0; border-bottom: 1px solid #ddd;">
+                            <strong>1. Download your report:</strong> Click the button above to download your professional tax report as a PDF.
+                        </li>
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0; border-bottom: 1px solid #ddd;">
+                            <strong>2. Review the calculations:</strong> Your report includes detailed tax breakdowns and optimization advice.
+                        </li>
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0; border-bottom: 1px solid #ddd;">
+                            <strong>3. Follow the eFiling guide:</strong> Use the included SARS eFiling guide to submit your tax return.
+                        </li>
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0;">
+                            <strong>4. Keep for your records:</strong> Save this report for your tax records and future reference.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="support-info" style="background: #fff3cd; padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+                    <h4 style="color: #856404; margin-bottom: 1rem;">📞 Need Help?</h4>
+                    <p style="color: #856404; margin: 0;">
+                        If you have any questions about your tax report or need assistance with your tax return, 
+                        please contact our support team at <strong>support@taxeasy-za.com</strong> or call <strong>+27 11 555 1234</strong>.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p>&copy; 2025 TaxEasy_ZA. All rights reserved. | Powered by Jozi Angels</p>
+                    <p>This calculator provides estimates only. Consult a tax professional for complex situations.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/pdf-generator.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load payment details from localStorage
+            const paymentDetails = JSON.parse(localStorage.getItem('paymentDetails') || '{}');
+            
+            if (paymentDetails.userDetails) {
+                displayPaymentDetails(paymentDetails);
+                
+                // Set up PDF download
+                const downloadBtn = document.getElementById('downloadPdfBtn');
+                downloadBtn.addEventListener('click', function() {
+                    generateTaxReportPDF(paymentDetails);
+                });
+            } else {
+                // Redirect to home if no payment details found
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 3000);
+            }
+        });
+
+        function displayPaymentDetails(paymentDetails) {
+            const detailsContainer = document.getElementById('paymentDetails');
+            const reportType = paymentDetails.reportType === 'professional' ? 'Professional Tax Report' : 'Premium Tax Package';
+            const amount = paymentDetails.amount;
+            const userDetails = paymentDetails.userDetails;
+            
+            detailsContainer.innerHTML = `
+                <h3 style="margin-bottom: 1rem; color: #333;">Payment Details</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <strong>Report Type:</strong><br>
+                        ${reportType}
+                    </div>
+                    <div>
+                        <strong>Amount Paid:</strong><br>
+                        R${amount}
+                    </div>
+                    <div>
+                        <strong>Customer Name:</strong><br>
+                        ${userDetails.fullName}
+                    </div>
+                    <div>
+                        <strong>Email:</strong><br>
+                        ${userDetails.email}
+                    </div>
+                    <div>
+                        <strong>Payment Date:</strong><br>
+                        ${new Date(paymentDetails.timestamp).toLocaleDateString()}
+                    </div>
+                    <div>
+                        <strong>Payment ID:</strong><br>
+                        ${paymentDetails.paymentId || 'TAXEASY_' + Date.now()}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+

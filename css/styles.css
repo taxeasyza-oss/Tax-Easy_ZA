@@ -1,0 +1,121 @@
+body {
+  font-family: Inter, sans-serif;
+  background: #0D1B2A;
+  color: #A3FF00;
+  margin: 0;
+  padding: 1rem;
+}
+
+input, button {
+  padding: 0.5rem;
+  margin: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid #2D3E50;
+  background: #1B2A41;
+  color: #A3FF00;
+}
+
+/* ======================
+   Language Switcher
+   ====================== */
+.language-selector {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.language-flag {
+  width: 24px;
+  height: 24px;
+  margin: 0 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.language-flag:hover {
+  transform: scale(1.1);
+}
+
+/* ======================
+   Occupation-Specific Fields
+   ====================== */
+.occupation-specific {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.it-professional-fields {
+  border-left: 4px solid #3b82f6;
+}
+
+.healthcare-fields {
+  border-left: 4px solid #10b981;
+}
+
+.educator-fields {
+  border-left: 4px solid #f59e0b;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0.5rem;
+  }
+  
+  input, button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .calculator-container {
+    flex-direction: column;
+  }
+}
+
+/* Tooltip styles */
+.tooltip-icon {
+  cursor: pointer;
+  margin-left: 5px;
+  color: #A3FF00;
+  font-weight: bold;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 200px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position the tooltip above the text */
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+
+.tooltip-icon:hover + .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+

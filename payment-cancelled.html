@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Cancelled - TaxEasy ZA 2025</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/logo.png" alt="TaxEasy_ZA Logo" style="height: 60px; margin-right: 15px; vertical-align: middle;">
+                    <div style="display: inline-block; vertical-align: middle;">
+                        <h1>TaxEasy ZA 2025</h1>
+                        <p>Simplifying tax, one click at a time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="cancelled-section" style="text-align: center; padding: 3rem 0;">
+                <div class="cancelled-icon" style="font-size: 4rem; color: #dc3545; margin-bottom: 1rem;">❌</div>
+                <h2 style="color: #dc3545; margin-bottom: 1rem;">Payment Cancelled</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Your payment was cancelled. No charges have been made to your account.</p>
+                
+                <div class="info-box" style="background: #fff3cd; padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <h3 style="color: #856404; margin-bottom: 1rem;">What happened?</h3>
+                    <p style="color: #856404; margin-bottom: 1rem;">
+                        You cancelled the payment process before it was completed. This could happen if:
+                    </p>
+                    <ul style="color: #856404; text-align: left;">
+                        <li>You clicked the "Cancel" button on the payment page</li>
+                        <li>You closed the payment window</li>
+                        <li>You navigated away from the payment page</li>
+                        <li>There was a technical issue with the payment process</li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons" style="margin: 2rem 0;">
+                    <a href="index.html#step5" class="btn btn-primary" style="margin: 0.5rem; padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
+                        🔄 Try Payment Again
+                    </a>
+                    <a href="index.html" class="btn btn-secondary" style="margin: 0.5rem; padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
+                        🏠 Return to Calculator
+                    </a>
+                </div>
+
+                <div class="alternatives" style="background: #e3f2fd; padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: left;">
+                    <h3 style="color: #1976d2; margin-bottom: 1rem;">💡 Alternative Options</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0; border-bottom: 1px solid #ddd;">
+                            <strong>Free Basic Report:</strong> You can still download a basic tax calculation report for free (watermarked).
+                        </li>
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0; border-bottom: 1px solid #ddd;">
+                            <strong>Save Your Progress:</strong> Your tax calculation data is saved. You can return anytime to complete your purchase.
+                        </li>
+                        <li style="margin: 0.5rem 0; padding: 0.5rem 0;">
+                            <strong>Contact Support:</strong> If you experienced technical difficulties, please contact our support team.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="support-info" style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+                    <h4 style="color: #495057; margin-bottom: 1rem;">📞 Need Help?</h4>
+                    <p style="color: #495057; margin: 0;">
+                        If you're experiencing issues with payment or have questions about our services, 
+                        please contact our support team at <strong>support@taxeasy-za.com</strong> or call <strong>+27 11 555 1234</strong>.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p>&copy; 2025 TaxEasy_ZA. All rights reserved. | Powered by Jozi Angels</p>
+                    <p>This calculator provides estimates only. Consult a tax professional for complex situations.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Auto-redirect to calculator after 10 seconds
+        setTimeout(() => {
+            if (confirm('Would you like to return to the tax calculator?')) {
+                window.location.href = 'index.html';
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
+
